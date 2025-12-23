@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Resume Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+  <div class="header">
+    <img src="ICON.png" alt="Logo" class="logo" style="display:block; margin: 0 0 0; width:150px;">
+    <h1>Smart Resume Analyzer</h1>
+</div>
+
+    <!-- STEP 1: Resume Purpose -->
+    <h3>What is this resume for?</h3>
+    <select id="resumePurpose" onchange="handlePurposeChange()">
+      <option value="">-- Select Purpose --</option>
+      <option value="job">Job Application</option>
+      <option value="university">University / Institution</option>
+      <option value="scholarship">Scholarship / Fellowship</option>
+      <option value="general">General / Not Sure</option>
+    </select>
+
+    <br><br>
+
+    <!-- STEP 2: Job Category (Hidden by default) -->
+    <div id="jobCategorySection" style="display:none;">
+      <h3>Which type of job are you applying for?</h3>
+      <select id="jobCategory">
+        <option value="">-- Select Job Type --</option>
+        <option value="software">Software / IT / Engineering</option>
+        <option value="business">Business / Management</option>
+        <option value="creative">Creative (Design, Writing, Media)</option>
+        <option value="manual">Manual / Technical Trade</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <br>
+    <!-- STEP 3: Resume Text Input -->
+<div id="resumeTextSection" style="margin-top:20px;">
+  <h3>Paste your resume text here:</h3>
+  <textarea id="resumeText" rows="10" cols="60" placeholder="Paste your resume here..."></textarea>
+</div>
+
+  <!-- File Upload Option -->
+<div id="resumeFileSection" style="margin-top:10px;">
+  <h4>Or upload a .txt file:</h4>
+  <input type="file" id="resumeFile" accept=".txt">
+</div>
+  
+    <button onclick="savePurposeAndJob()">Continue</button>
+  <br><br>
+<button onclick="analyzeResume()">Analyze Resume</button>
+
+<div id="analysisResult" style="margin-top:20px;"></div>
+
+    <p id="output"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
